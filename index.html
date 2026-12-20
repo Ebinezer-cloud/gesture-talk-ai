@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GestureTalk AI</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <canvas id="logo" aria-hidden="true"></canvas>
+      <div><h1>GestureTalk AI</h1><p>Your hand, spoken aloud</p></div>
+    </div>
+    <nav aria-label="Sections">
+      <button data-view="talk" aria-current="page">Communicate</button>
+      <button data-view="train">Train gestures</button>
+      <button data-view="library">Gesture library</button>
+    </nav>
+    <span id="status" role="status">Camera off</span>
+  </header>
+
+  <main>
+    <section class="left">
+      <div class="stage">
+        <video id="video" playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div id="idle">
+          <canvas id="idleHand" aria-hidden="true"></canvas>
+          <h2>Show a hand shape, hear the words</h2>
+          <p id="idleMsg">Your video stays on this device.</p>
+          <button id="startBtn" class="primary">Start camera</button>
+        </div>
+        <button id="stopBtn" hidden>Stop camera</button>
+      </div>
+
+      <div class="panel sentence" data-for="talk">
+        <label for="sentence">Your sentence</label>
+        <textarea id="sentence" rows="2" placeholder="Hold a gesture steady and its words appear here. You can also type."></textarea>
+        <div class="row">
+          <button id="speakBtn" class="primary">Speak sentence</button>
+          <button id="undoBtn">Undo last</button>
+          <button id="clearBtn">Clear</button>
+          <button id="copyBtn">Copy text</button>
+        </div>
+      </div>
+    </section>
+
+    <aside>
+      <div class="panel" id="reading">
+        <div class="now">
+          <div class="ring" id="ring"><canvas id="nowHand" aria-hidden="true"></canvas></div>
+          <div>
+            <p class="now-name" id="nowName">No hand yet</p>
+            <p class="now-phrase" id="nowPhrase">Start the camera to begin</p>
+          </div>
+        </div>
+        <ul class="fingers" id="fingers" aria-label="Extended fingers"></ul>
+      </div>
+
+      <div class="view" id="view-talk">
+        <div class="panel">
+          <h3>Voice and timing</h3>
+          <label class="check"><input type="checkbox" id="autoSpeak"> Speak each gesture as it is added</label>
+          <label for="voice">Voice</label>
+          <select id="voice"></select>
+          <label for="rate">Speaking speed <output id="rateOut"></output></label>
+          <input type="range" id="rate" min="0.5" max="1.5" step="0.1">
+          <label for="hold">Hold time before adding <output id="holdOut"></output></label>
+          <input type="range" id="hold" min="400" max="2000" step="100">
+        </div>
+      </div>
+
+      <div class="view" id="view-train" hidden>
+        <form class="panel" id="trainForm">
+          <h3>Teach a new gesture</h3>
+          <label for="gName">Gesture name</label>
+          <input id="gName" required maxlength="30" placeholder="Pinched fingers">
+          <label for="gPhrase">Words to say</label>
+          <input id="gPhrase" required maxlength="100" placeholder="I am hungry">
+          <button class="primary" id="recordBtn">Record 40 samples</button>
+          <progress id="recordBar" max="40" value="0"></progress>
+          <p class="hint" id="trainMsg">After the countdown, hold the shape and move your hand slightly so the samples vary.</p>
+          <label for="threshold">Match strictness <output id="thOut"></output></label>
+          <input type="range" id="threshold" min="0.14" max="0.42" step="0.02">
+          <p class="hint">Lower values need a closer match.</p>
+        </form>
+      </div>
+
+      <div class="view" id="view-library" hidden>
+        <div class="panel">
+          <h3>Back up your gestures</h3>
+          <p class="hint">Trained gestures are saved in this browser. Export them to move to another computer.</p>
+          <div class="row">
+            <button id="exportBtn">Export file</button>
+            <label class="button">Import file<input type="file" id="importFile" accept=".json" hidden></label>
+          </div>
+          <p class="hint" id="libMsg" role="status"></p>
+        </div>
+      </div>
+    </aside>
+
+    <section class="cards-wrap">
+      <h2 id="cardsTitle">Gestures you can use</h2>
+      <p class="hint">Edit the words under any hand to change what it says.</p>
+      <div id="cards"></div>
+    </section>
+  </main>
+  <script src="js/app.bundle.js"></script>
+</body>
+</html>
